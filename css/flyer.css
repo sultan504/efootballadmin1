@@ -1,0 +1,131 @@
+/* ===================================================================
+   FLYERS TAB — controls use the panel's clay look (cards, pills, pressed
+   inputs). The flyer itself keeps its own design and is scoped under
+   .fl-flyer, with every class prefixed "fl-" so nothing clashes.
+   =================================================================== */
+
+/* ---------------- page layout ---------------- */
+.fl-layout{ display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
+.fl-preview-col{ min-width:0; }
+.fl-controls{ min-width:0; }
+.fl-controls > .glass{ margin:0 0 18px; }
+@media (min-width:780px){
+  .fl-layout{ grid-template-columns:minmax(0,380px) minmax(0,1fr); align-items:start; }
+  .fl-preview-col{ position:sticky; top:86px; }
+  .fl-actions-bottom{ display:none !important; }
+}
+
+.fl-preview-card{ padding:12px; }
+.fl-wrap{ position:relative; overflow:hidden; border-radius:20px; margin:0 auto; box-shadow:var(--in); }
+.fl-stage{ width:1080px; height:1350px; transform-origin:top left; }
+.fl-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.fl-actions .btn{ flex:1 1 auto; white-space:nowrap; padding-left:18px; padding-right:18px; }
+.fl-actions .btn-primary{ flex:2 1 auto; }
+
+/* ---------------- controls ---------------- */
+.fl-seg{ display:flex; gap:8px; flex-wrap:wrap; }
+.fl-opt{ flex:1 1 0; min-width:0; white-space:nowrap; }
+.fl-opt.active{
+  color:#fff; background:linear-gradient(145deg,var(--cob-hi),var(--cob));
+  box-shadow:6px 7px 14px rgba(31,59,209,.35), inset 2px 2px 6px rgba(255,255,255,.3), inset -3px -3px 8px rgba(10,20,110,.35);
+}
+.fl-controls .field-row{ grid-template-columns:1fr 1fr; }
+.fl-check{ display:flex; gap:10px; align-items:flex-start; margin:0; font-weight:600; cursor:pointer; }
+.fl-check input{ margin-top:3px; flex:none; }
+.fl-controls[data-mode="s"] .fl-gt,
+.fl-controls[data-mode="t"] .fl-gs{ display:none; }
+
+.fl-file{ position:relative; cursor:pointer; width:100%; margin:0; }
+.fl-file input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; padding:0; cursor:pointer; box-shadow:none; border-radius:99px; }
+.fl-file:focus-within{ outline:3px solid var(--cob-hi); outline-offset:2px; }
+
+.fl-player{ padding:16px 0 0; margin-top:16px; border-top:1px dashed var(--rule); }
+.fl-player:first-of-type{ border-top:none; margin-top:0; padding-top:0; }
+.fl-player .field{ margin-bottom:12px; }
+
+.fl-adj{ margin-top:12px; padding:14px 16px 16px; border-radius:22px; background:var(--clay); box-shadow:var(--in); }
+.fl-adj[hidden]{ display:none; }
+.fl-adj label{ margin:10px 0 0; }
+.fl-adj input[type="range"]{ padding:0; height:30px; background:none; box-shadow:none; accent-color:var(--cob); cursor:pointer; }
+.fl-adj .pill-row{ margin-top:12px; }
+.fl-adj .hint{ margin-top:8px; }
+
+/* ===================================================================
+   THE FLYER (1080 x 1350, scaled down by flyer.js to fit the screen)
+   =================================================================== */
+.fl-flyer{
+  --fl-ink:#38003c; --fl-pill2:#38003c; --fl-pill2t:#fff; --fl-mat:#fff; --fl-chip:#fff; --fl-chipt:#38003c; --fl-shadow:rgba(56,0,60,.25);
+  --fl-bg:radial-gradient(700px 520px at 100% 0%,rgba(0,255,133,.14),transparent 70%),radial-gradient(700px 520px at 0% 100%,rgba(4,245,255,.14),transparent 70%),linear-gradient(160deg,#fff,#eef0f8 60%,#e2e6f3);
+}
+.fl-flyer[data-bg="aurora"]{
+  --fl-mat:rgba(255,255,255,.42); --fl-chip:rgba(255,255,255,.6);
+  --fl-bg:radial-gradient(650px 650px at 0% 12%,#14f0a0,transparent 65%),radial-gradient(650px 560px at 100% 18%,#52d1ff,transparent 65%),radial-gradient(760px 650px at 15% 88%,#b07bff,transparent 65%),radial-gradient(760px 650px at 95% 82%,#4f7dff,transparent 65%),linear-gradient(135deg,#7ab8ff,#9a8cff);
+}
+.fl-flyer[data-bg="night"]{
+  --fl-ink:#fff; --fl-pill2:#fff; --fl-pill2t:#38003c; --fl-mat:#2a0030; --fl-chip:rgba(255,255,255,.12); --fl-chipt:#fff; --fl-shadow:rgba(0,0,0,.5);
+  --fl-bg:radial-gradient(800px 620px at 50% 32%,#6a0f78,transparent 70%),linear-gradient(180deg,#38003c,#1a001d);
+}
+.fl-flyer{ position:relative; width:1080px; height:1350px; overflow:hidden; text-align:center; font-family:'Outfit',system-ui,sans-serif; line-height:normal; color:var(--fl-ink); background:var(--fl-bg); }
+.fl-flyer *{ margin:0; box-sizing:border-box; }
+.fl-flyer[data-mode="t"] .fl-s, .fl-flyer[data-mode="s"] .fl-t{ display:none !important; }
+
+.fl-topbar{ position:absolute; left:50%; top:0; width:760px; height:84px; margin-left:-380px; border-radius:0 0 40px 40px; display:flex; align-items:center; justify-content:center; gap:18px; padding:0 40px; background:#00ff85; color:#38003c; }
+.fl-topbar span{ font:800 36px 'Outfit',system-ui,sans-serif; white-space:nowrap; }
+.fl-topbar img{ height:62px; max-width:130px; object-fit:contain; display:none; }
+.fl-topbar img.fl-on{ display:block; }
+
+.fl-pills{ position:absolute; top:106px; left:0; right:0; display:flex; justify-content:center; gap:14px; }
+.fl-pill{ padding:8px 30px 10px; border-radius:12px; font:800 34px/1.2 'Outfit',system-ui,sans-serif; white-space:nowrap; }
+.fl-p1{ background:linear-gradient(90deg,#04f5ff,#00ff85 50%,#e4ff3b); color:#38003c; }
+.fl-p2{ background:var(--fl-pill2); color:var(--fl-pill2t); letter-spacing:6px; padding-left:36px; }
+
+.fl-title{ position:absolute; top:176px; left:0; right:0; }
+.fl-l1{ font:900 120px/.95 'Outfit',system-ui,sans-serif; letter-spacing:-2px; white-space:nowrap; }
+.fl-l1 b{ font-weight:900; }
+.fl-l1 span{ font-weight:500; font-size:66px; letter-spacing:0; margin-left:10px; }
+.fl-l2{ font:900 190px/.85 'Outfit',system-ui,sans-serif; letter-spacing:-4px; }
+
+.fl-card{ position:absolute; padding:5px; border-radius:34px; background:linear-gradient(135deg,#00ff85,#04f5ff); box-shadow:0 30px 56px var(--fl-shadow); }
+.fl-mat{ position:relative; width:100%; height:100%; border-radius:30px; background:var(--fl-mat); padding:10px; }
+.fl-photo{ position:relative; width:100%; height:100%; border-radius:22px; overflow:hidden; background:linear-gradient(160deg,#cfd6ff,#8e9bff); }
+.fl-photo.fl-cut{ background:radial-gradient(circle at 50% 35%,#fff,#b9c4ff 72%); }
+.fl-flyer[data-bg="night"] .fl-photo.fl-cut{ background:radial-gradient(circle at 50% 35%,#a24ab5,#38003c 78%); }
+.fl-photo.fl-has{ cursor:grab; }
+.fl-photo.fl-has:active{ cursor:grabbing; }
+.fl-photo img{ position:absolute; left:50%; top:50%; max-width:none; transform-origin:center; user-select:none; -webkit-user-drag:none; }
+.fl-photo svg{ position:absolute; inset:0; margin:auto; width:55%; opacity:.55; }
+.fl-photo svg.fl-guide{ display:none; inset:0; margin:0; width:100%; height:100%; opacity:1; pointer-events:none; }
+.fl-flyer.fl-guides .fl-photo.fl-has svg.fl-guide{ display:block; }
+.fl-namebar{ position:absolute; left:10px; right:10px; bottom:10px; height:96px; border-radius:0 0 22px 22px; background:linear-gradient(90deg,#00ff85,#e4ff3b); display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:0 28px; }
+.fl-namebar span{ display:block; width:100%; text-align:center; font:800 58px/1.15 'Outfit',system-ui,sans-serif; color:#38003c; white-space:nowrap; }
+.fl-cs{ top:472px; left:50%; width:580px; height:676px; margin-left:-290px; }
+.fl-c1{ top:520px; left:360px; width:360px; height:600px; }
+.fl-c2{ top:580px; left:40px; width:310px; height:540px; }
+.fl-c3{ top:580px; left:730px; width:310px; height:540px; }
+.fl-c1 .fl-namebar, .fl-c2 .fl-namebar, .fl-c3 .fl-namebar{ height:70px; }
+.fl-rank{ position:absolute; top:-40px; left:50%; margin-left:-38px; width:76px; height:76px; border-radius:50%; background:#38003c; color:#00ff85; border:4px solid #00ff85; font:900 42px 'Outfit',system-ui,sans-serif; display:grid; place-items:center; z-index:2; }
+
+.fl-stats{ position:absolute; left:70px; right:70px; top:1164px; display:flex; gap:18px; }
+.fl-chip{ flex:1; height:60px; border-radius:16px; background:var(--fl-chip); color:var(--fl-chipt); display:flex; align-items:center; justify-content:center; gap:12px; font:800 40px 'Outfit',system-ui,sans-serif; box-shadow:0 8px 18px var(--fl-shadow); }
+.fl-chip b{ font-weight:800; }
+.fl-chip i{ font:700 22px 'Outfit',system-ui,sans-serif; font-style:normal; opacity:.7; }
+
+.fl-bottom{ position:absolute; left:60px; right:60px; top:1238px; height:72px; display:flex; gap:20px; align-items:center; }
+.fl-qr{ width:72px; height:72px; border-radius:18px; background:#fff; padding:7px; display:none; box-shadow:0 8px 18px var(--fl-shadow); }
+.fl-qr.fl-on{ display:block; }
+.fl-qr canvas{ width:58px; height:58px; display:block; }
+.fl-band{ flex:1; height:72px; border-radius:20px; background:var(--fl-chip); display:none; align-items:center; justify-content:center; gap:34px; padding:0 24px; box-shadow:0 8px 18px var(--fl-shadow); }
+.fl-band.fl-on{ display:flex; }
+.fl-band img{ max-height:48px; max-width:180px; object-fit:contain; }
+.fl-club{ width:72px; height:72px; border-radius:50%; background:#fff; padding:9px; display:none; box-shadow:0 8px 18px var(--fl-shadow); margin-left:auto; }
+.fl-club.fl-on{ display:block; }
+.fl-club img{ width:100%; height:100%; object-fit:contain; }
+.fl-foot{ position:absolute; bottom:10px; left:60px; right:60px; font:700 22px/1 'Outfit',system-ui,sans-serif; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ---------------- phones: keep all 8 tabs (owner) in view now that Flyers is added.
+   Narrower screens keep the panel's normal behaviour: the tab bar scrolls sideways. ---------------- */
+@media (min-width:381px) and (max-width:480px){
+  .admin-bottom-nav .bottom-nav-inner{ padding:6px 4px; gap:0; }
+  .admin-bottom-nav .bottom-tab{ min-width:0; padding-left:0; padding-right:0; font-size:.58rem; }
+  .admin-bottom-nav .bottom-tab svg{ width:20px; height:20px; }
+}
